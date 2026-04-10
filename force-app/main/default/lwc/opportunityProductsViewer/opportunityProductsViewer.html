@@ -1,33 +1,33 @@
 <template>
-    <lightning-card title="Opportunité produits" icon-name="standard:opportunity">
+    <lightning-card title={oppProducts} icon-name="standard:opportunity">
 
         <!-- Message si aucun produit -->
         <template if:true={hasNoProducts}>
             <div class="slds-p-around_medium">
-                <p>Vous n'avez aucune ligne de produits pour le moment.</p>
+                <p>{noProducts}</p>
             </div>
         </template>
 
         <!-- Message alerte stock -->
         <template if:true={hasQuantityError}>
             <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-around_small">
-                <span>Vous avez au moins une ligne avec un problème de quantité.</span>
+                <span>{qtyWarn}</span>
             </div>
         </template>
 
         <!-- Tableau des produits -->
         <template if:false={hasNoProducts}>
-            <table class="slds-table  slds-table_bordered">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
                 <thead>
                     <tr>
-                        <th>Nom du produit</th>
-                        <th>Quantité</th>
-                        <th>Prix unitaire</th>
-                        <th>Prix Total</th>
-                        <th>Quantité en Stock</th>
-                        <th>Supprimer</th>
+                        <th>{productName}</th>
+                        <th>{quantity}</th>
+                        <th>{unitPrice}</th>
+                        <th>{totalPrice}</th>
+                        <th>{qtyInStock}</th>
+                        <th>{labelDelete}</th>
                         <template if:true={isAdmin}>
-                            <th>Voir produit</th>
+                            <th>{seeProduct}</th>
                         </template>
                     </tr>
                 </thead>
@@ -49,7 +49,7 @@
                             <template if:true={isAdmin}>
                                 <td>
                                     <lightning-button
-                                        label="Voir produit"
+                                        label={seeProduct}
                                         icon-name="utility:preview"
                                         data-productid={item.Product2Id}
                                         onclick={handleViewProduct}>

@@ -5,6 +5,16 @@ import { refreshApex } from '@salesforce/apex';
 import getOpportunityLineItems from '@salesforce/apex/OpportunityLineItemController.getOpportunityLineItems';
 import deleteLineItem from '@salesforce/apex/OpportunityLineItemController.deleteLineItem';
 import getUserProfile from '@salesforce/apex/UserProfileController.getUserProfile';
+import LABEL_PRODUCT_NAME from '@salesforce/label/c.ProductName';
+import LABEL_QUANTITY from '@salesforce/label/c.Quantity';
+import LABEL_UNIT_PRICE from '@salesforce/label/c.UnitPrice';
+import LABEL_TOTAL_PRICE from '@salesforce/label/c.TotalPrice';
+import LABEL_QTY_STOCK from '@salesforce/label/c.QuantityInStock';
+import LABEL_DELETE from '@salesforce/label/c.Delete';
+import LABEL_SEE_PRODUCT from '@salesforce/label/c.SeeProduct';
+import LABEL_OPP_PRODUCTS from '@salesforce/label/c.OpportunityProducts';
+import LABEL_NO_PRODUCTS from '@salesforce/label/c.NoProducts';
+import LABEL_QTY_WARN from '@salesforce/label/c.QuantityWarning';
 
 export default class OpportunityProductsViewer extends NavigationMixin(LightningElement) {
     @api recordId;
@@ -12,6 +22,17 @@ export default class OpportunityProductsViewer extends NavigationMixin(Lightning
     lineItems = [];
     isAdmin = false;
     wiredResult;
+
+    productName = LABEL_PRODUCT_NAME;
+    quantity = LABEL_QUANTITY;
+    unitPrice = LABEL_UNIT_PRICE;
+    totalPrice = LABEL_TOTAL_PRICE;
+    qtyInStock = LABEL_QTY_STOCK;
+    labelDelete = LABEL_DELETE;
+    seeProduct = LABEL_SEE_PRODUCT;
+    oppProducts = LABEL_OPP_PRODUCTS;
+    noProducts = LABEL_NO_PRODUCTS;
+    qtyWarn = LABEL_QTY_WARN;
 
     @wire(getOpportunityLineItems, { opportunityId: '$recordId' })
     wiredLineItems(result) {

@@ -1,22 +1,19 @@
 <template>
     <lightning-card title={oppProducts} icon-name="standard:opportunity">
 
-        <!-- Message si aucun produit -->
-        <template if:true={hasNoProducts}>
+        <template lwc:if={hasNoProducts}>
             <div class="slds-p-around_medium">
                 <p>{noProducts}</p>
             </div>
         </template>
 
-        <!-- Message alerte stock -->
-        <template if:true={hasQuantityError}>
+        <template lwc:if={hasQuantityError}>
             <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-around_small">
                 <span>{qtyWarn}</span>
             </div>
         </template>
 
-        <!-- Tableau des produits -->
-        <template if:false={hasNoProducts}>
+        <template lwc:else>
             <table class="slds-table slds-table_cell-buffer slds-table_bordered">
                 <thead>
                     <tr>
@@ -26,9 +23,7 @@
                         <th>{totalPrice}</th>
                         <th>{qtyInStock}</th>
                         <th>{labelDelete}</th>
-                        <template if:true={isAdmin}>
-                            <th>{seeProduct}</th>
-                        </template>
+                        <th lwc:if={isAdmin}>{seeProduct}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -46,16 +41,14 @@
                                     onclick={handleDelete}>
                                 </lightning-button-icon>
                             </td>
-                            <template if:true={isAdmin}>
-                                <td>
-                                    <lightning-button
-                                        label={seeProduct}
-                                        icon-name="utility:preview"
-                                        data-productid={item.Product2Id}
-                                        onclick={handleViewProduct}>
-                                    </lightning-button>
-                                </td>
-                            </template>
+                            <td lwc:if={isAdmin}>
+                                <lightning-button
+                                    label={seeProduct}
+                                    icon-name="utility:preview"
+                                    data-productid={item.Product2Id}
+                                    onclick={handleViewProduct}>
+                                </lightning-button>
+                            </td>
                         </tr>
                     </template>
                 </tbody>

@@ -50,7 +50,8 @@ export default class OpportunityProductsViewer extends NavigationMixin(Lightning
     @wire(getUserProfile)
     wiredProfile({ data, error }) {
         if (data) {
-            this.isAdmin = data === 'System Administrator';
+            this.isAdmin = data === 'System Administrator' ||
+                           data === 'Administrateur système';
         }
     }
 

@@ -1,4 +1,4 @@
-public with sharing class OpportunityLineItemController {
+public inherited sharing class OpportunityLineItemController {
 
     @AuraEnabled(cacheable=true)
     public static List<OpportunityLineItem> getOpportunityLineItems(
@@ -6,7 +6,8 @@ public with sharing class OpportunityLineItemController {
     ) {
         return [
             SELECT Id,
-                   Product2.Name, UnitPrice, TotalPrice, Quantity, Product2.QuantityInStock__c, Product2Id 
+                   Product2.Name, UnitPrice, TotalPrice, Quantity, 
+                   Product2.QuantityInStock__c, Product2Id 
             FROM   OpportunityLineItem
             WHERE  OpportunityId = :opportunityId
         ];

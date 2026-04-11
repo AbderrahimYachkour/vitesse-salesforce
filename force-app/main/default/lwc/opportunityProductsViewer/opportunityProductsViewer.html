@@ -7,13 +7,13 @@
             </div>
         </template>
 
-        <template lwc:if={hasQuantityError}>
-            <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-around_small">
-                <span>{qtyWarn}</span>
-            </div>
-        </template>
-
         <template lwc:else>
+            <template lwc:if={hasQuantityError}>
+                <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-around_small">
+                    <span>{qtyWarn}</span>
+                </div>
+            </template>
+
             <table class="slds-table slds-table_cell-buffer slds-table_bordered">
                 <thead>
                     <tr>
@@ -32,8 +32,8 @@
                             <td>{item.Product2.Name}</td>
                             <td>{item.Quantity}</td>
                             <td>{item.UnitPrice}</td>
-                            <td>{item.TotalPrice}</td>
                             <td>{item.Product2.QuantityInStock__c}</td>
+                            <td>{item.TotalPrice}</td>
                             <td>
                                 <lightning-button-icon
                                     icon-name="utility:delete"

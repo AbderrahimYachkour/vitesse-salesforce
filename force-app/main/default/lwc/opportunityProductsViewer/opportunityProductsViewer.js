@@ -52,6 +52,8 @@ export default class OpportunityProductsViewer extends NavigationMixin(Lightning
         if (data) {
             this.isAdmin = data === 'System Administrator' ||
                            data === 'Administrateur système';
+        } else if (error) {
+            console.error('Erreur profil', error);
         }
     }
 
